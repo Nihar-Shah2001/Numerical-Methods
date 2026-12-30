@@ -2,38 +2,39 @@
 //
 
 #include <iostream>
+#include <cmath>
 using namespace std;
 #define pi 3.14159265
-long double function(long double x)
+long double f(long double x)
 {
     return abs(sin(x));                          //WRITE YOUR FUNCTION HERE
 }
 long double a0Area(long double a, long double b,long double h=0.001)
 {
-    long double area = (function(a) + function(b)) * h / 2;
+    long double area = (f(a) + f(b)) * h / 2;
     for (long double i = a+h; i < b; i += h)
     {
-        area += h * function(i);
+        area += h * f(i);
     }
     return area;
 }
 long double anArea(long double a, long double b, int n,long double h=0.001)
 {
     long double l{ (b - a) / 2 };
-    long double area{ (h/2) * ((function(a) * cos(n * pi * a / l)) + (function(b) * cos(n*pi*b/l)))};
+    long double area{ (h/2) * ((f(a) * cos(n * pi * a / l)) + (f(b) * cos(n*pi*b/l)))};
     for (long double i = a+h; i < b; i+=h)
     {
-        area += h * function(i) * cos(n * pi * i / l);
+        area += h * f(i) * cos(n * pi * i / l);
     }
     return area;
 }
 long double bnArea(long double a, long double b, int n, long double h = 0.001)
 {
     long double l{ (b - a) / 2 };
-    long double area{ (h / 2) * ((function(a) * sin(n * pi * a / l)) + (function(b) * sin(n * pi * b / l))) };
+    long double area{ (h / 2) * ((f(a) * sin(n * pi * a / l)) + (f(b) * sin(n * pi * b / l))) };
     for (long double i = a + h; i < b; i += h)
     {
-        area += h * function(i) * sin(n * pi * i / l);
+        area += h * f(i) * sin(n * pi * i / l);
     }
     return area;
 }
