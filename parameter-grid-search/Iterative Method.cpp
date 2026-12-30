@@ -8,7 +8,7 @@ constexpr auto a1 = 5678.83;
 constexpr auto a2 = 0.212;
 constexpr auto mu0 = 1.3e-06;
 using namespace std;
-long double function(long double* phi, long double* H, long double* tau, long double* M, long int datapoints, long double B, long double C, long double D, long double E, long double F)
+long double f(long double* phi, long double* H, long double* tau, long double* M, long int datapoints, long double B, long double C, long double D, long double E, long double F)
 {
     long double error, A, taupredicted;
     error = 0;
@@ -86,9 +86,9 @@ int main()
                 {
                     for (F = lowerF; F <= upperF; F += (upperF - lowerF) / divF)
                     {
-                        if (Error > (function(phi, H, tau, M, datapoints, B, C, D, E, F)))
+                        if (Error > (f(phi, H, tau, M, datapoints, B, C, D, E, F)))
                         {
-                            Error = function(phi, H, tau, M, datapoints, B, C, D, E, F);
+                            Error = f(phi, H, tau, M, datapoints, B, C, D, E, F);
                             AnsB = B;
                             AnsC = C;
                             AnsD = D;
