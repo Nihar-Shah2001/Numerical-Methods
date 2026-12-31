@@ -1,13 +1,12 @@
-// TOPSIS.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
+// TOPSIS: ranks alternatives by closeness to the ideal and negative-ideal solutions.
 
 #include <iostream>
 #include<fstream>
+#include <cmath>
 using namespace std;
 int main()
 {
-    cout << "This is a code for TOPSIS. Before running this code you need to set two values in the code. This code then requires three files as input, Data.txt,Quality.txt, and Weights.txt with their values in it, and you need to configure the path of this three files(Please try specifying absolute path) in the code and also the Path of the output file Result.txt if needed. If not done so then the program will by default search only in the same directory and if not found will give an error as Error:file not found. Please see to it that the file path has been properly specified!.\n";
-    cout << "If all of this has been done properly then a file will be created with the name Results.txt in the same directory or at the path specified or else you will recieve an error message below.\n";
+    cout << "TOPSIS: reads Data.txt, Quality.txt and Weights.txt from the current directory and writes Results.txt.\n";
     unsigned short int Criterias, Decision_makers, p;
     cout << "Please enter the number of Criteias: ";
     cin >> Criterias;
@@ -30,9 +29,9 @@ int main()
     unsigned short int i = 0, j = 0, k = 0, quality1;
     ifstream indata, inquality, inweights;
     ofstream Results;
-    indata.open("D://GitHub/TOPSIS/TOPSIS Code/Data.txt");
-    inquality.open("D://GitHub/TOPSIS/TOPSIS Code/Quality.txt");
-    inweights.open("D://GitHub/TOPSIS/TOPSIS Code/Weights.txt");
+    indata.open("Data.txt");
+    inquality.open("Quality.txt");
+    inweights.open("Weights.txt");
     indata >> values;
     inquality >> quality1;
     inweights >> weight1;
@@ -125,7 +124,7 @@ int main()
         }
         ideal_sol[i] = ((negative_sol[i]) / (ideal[i] + negative_sol[i]));
     }
-    Results.open("D://GitHub/TOPSIS/TOPSIS Code/Results.txt");
+    Results.open("Results.txt");
     for (i = 0; i < Decision_makers; i++)
     {
         Results << "The Result for Criteria no. " << i + 1 << " is: ";
@@ -138,14 +137,3 @@ int main()
     Results << best_sol;
     Results.close();
 }
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file

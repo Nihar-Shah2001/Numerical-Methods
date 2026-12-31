@@ -1,13 +1,11 @@
-// PROMOTHEE.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
+// PROMETHEE: ranks alternatives by net outranking flow from pairwise preferences.
 
 #include <iostream>
 #include <fstream>
 using namespace std;
 int main()
 {
-    cout << "Before running the code please set two parameters in #define Criterias and #define Decision_makers at the top of the code and then you need to also set the Absolute paths of three text input files Data.txt, Quality.txt, Weights.txt and an ouptut text file Results.txt. If the paths have not been configured then by default only current directory will be checked.\n";
-    cout << "In case if the file could not be opened or no data exist then it would terminate the code with and error in the below line saying Error:file could not be opened.";
+    cout << "PROMETHEE: reads Data.txt, Quality.txt and Weights.txt from the current directory and writes Results.txt.";
     unsigned short int Criterias = 0, Decision_makers = 0;
     cout << "\nEnter the number of Criterias: ";
     cin >> Criterias;
@@ -107,13 +105,3 @@ int main()
     Results.close();
     cout << "\n\tThe program has produced a Text file with name Results.txt at the path specified or by default in the same directory.";
 }
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file

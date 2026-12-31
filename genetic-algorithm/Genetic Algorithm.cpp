@@ -1,5 +1,4 @@
-// Genetic Algorithm.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
+// Genetic algorithm that fits the parameters B-F of an MR-fluid shear-stress model to measured data.
 
 #include <iostream>
 #include <fstream>
@@ -13,7 +12,7 @@ constexpr auto a1 = 5678.83;
 constexpr auto a2 = 0.212;
 constexpr auto mu0 = 1.26e-06;
 using namespace std;
-long double* function(long double* phi, long double* H, long double* tau, long double* M, short int datapoints, long double* DecisionVariableB, long double* DecisionVariableC, long double* DecisionVariableD, long double* DecisionVariableE, long double* DecisionVariableF, short int popsize)
+long double* total_error(long double* phi, long double* H, long double* tau, long double* M, short int datapoints, long double* DecisionVariableB, long double* DecisionVariableC, long double* DecisionVariableD, long double* DecisionVariableE, long double* DecisionVariableF, short int popsize)
 {
     long double error, A, taupredicted;
     long double* Error = new long double[popsize];
@@ -541,14 +540,14 @@ int main()
     cout << "\nPrecision of D = " << precisionD;
     cout << "\nPrecision of E = " << precisionE;
     cout << "\nPrecision of F = " << precisionF;
-    long double* error = function(phi, H, tau, M, datapoints, DecisionVariableB, DecisionVariableC, DecisionVariableD, DecisionVariableE, DecisionVariableF, popsize);
+    long double* error = total_error(phi, H, tau, M, datapoints, DecisionVariableB, DecisionVariableC, DecisionVariableD, DecisionVariableE, DecisionVariableF, popsize);
     while (generations)
     {
         TournamentSelectionOperation(popsize, error, DecisionVariableB, DecisionVariableC, DecisionVariableD, DecisionVariableE, DecisionVariableF, InitialbinarypopB, InitialbinarypopC, InitialbinarypopF, InitialbinarypopE, InitialbinarypopF, l);
         SinglePointCrossover(InitialbinarypopB, InitialbinarypopC, InitialbinarypopD, InitialbinarypopE, InitialbinarypopF, l, popsize);
         BitwiseMutation(InitialbinarypopB, InitialbinarypopC, InitialbinarypopD, InitialbinarypopE, InitialbinarypopF, popsize, l);
         VariableCreation(popsize, DecisionVariableB, DecisionVariableC, DecisionVariableD, DecisionVariableE, DecisionVariableF, InitialbinarypopB, InitialbinarypopC, InitialbinarypopD, InitialbinarypopE, InitialbinarypopF, l, lowerboundB, lowerboundC, lowerboundD, lowerboundE, lowerboundF, upperboundB, upperboundC, upperboundD, upperboundE, upperboundF);
-        error = function(phi, H, tau, M, datapoints, DecisionVariableB, DecisionVariableC, DecisionVariableD, DecisionVariableE, DecisionVariableF, popsize);
+        error = total_error(phi, H, tau, M, datapoints, DecisionVariableB, DecisionVariableC, DecisionVariableD, DecisionVariableE, DecisionVariableF, popsize);
         generations--;
     }
     /*for (int i = 0; i < popsize; i++)
@@ -593,14 +592,3 @@ int main()
     }
     cout << "\n" << er;
 }
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file

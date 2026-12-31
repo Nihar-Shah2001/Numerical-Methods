@@ -15,4 +15,4 @@ g++ -std=c++17 "continuous-function/Fourier Series of a Function.cpp" -o fourier
 # f(x) = 0.63662 + ... + -0.424413cos(2x) + ...   (2/π − 4/(3π)·cos 2x)
 ```
 
-This repository is archived. It merges the former Fourier-Series-of-a-Function and Fourier-Series-for-Discrete-Functions repositories, with their history.
+These programs used to be the Fourier-Series-of-a-Function and Fourier-Series-for-Discrete-Functions repositories (later the Fourier-Series repository), and were merged here with their history.
