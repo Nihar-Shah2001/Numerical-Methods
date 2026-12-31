@@ -1,0 +1,18 @@
+# Fourier Series
+
+Two small C++ programs that compute Fourier series coefficients, written during my undergraduate degree.
+
+| Folder | What it does |
+|---|---|
+| [`continuous-function/`](continuous-function/) | Computes the first *n* terms of the Fourier series of any function on an interval `[a, b]`, using trapezoidal integration. Edit `f(x)` in the source to change the function (it defaults to `|sin x|`). |
+| [`discrete-data/`](discrete-data/) | Computes the Fourier series up to the *N*th harmonic from tabulated `(x, y)` points (x in degrees), using the harmonic-analysis sums and printing the intermediate table. |
+
+## Build and run
+
+```sh
+g++ -std=c++17 "continuous-function/Fourier Series of a Function.cpp" -o fourier
+./fourier          # e.g. 2 terms, from 0 to 6.283185
+# f(x) = 0.63662 + ... + -0.424413cos(2x) + ...   (2/π − 4/(3π)·cos 2x)
+```
+
+This repository is archived. It merges the former Fourier-Series-of-a-Function and Fourier-Series-for-Discrete-Functions repositories, with their history.
