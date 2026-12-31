@@ -10,9 +10,12 @@ Two small C++ programs that compute Fourier series coefficients, written during 
 ## Build and run
 
 ```sh
-g++ -std=c++17 "continuous-function/Fourier Series of a Function.cpp" -o fourier
-./fourier          # e.g. 2 terms, from 0 to 6.283185
+make                       # builds both programs into build/
+./build/fourier_series     # e.g. 2 terms, from 0 to 6.283185
 # f(x) = 0.63662 + ... + -0.424413cos(2x) + ...   (2/π − 4/(3π)·cos 2x)
+./build/harmonic_analysis  # asks for the harmonics and the data points
 ```
+
+`make clean` removes `build/`.
 
 These programs used to be the Fourier-Series-of-a-Function and Fourier-Series-for-Discrete-Functions repositories (later the Fourier-Series repository), and were merged here with their history.
