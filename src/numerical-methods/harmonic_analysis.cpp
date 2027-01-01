@@ -11,7 +11,7 @@ int main()
     int N;
     cin >> N;
     cout << "Enter the number of values: ";
-    short int n, i, j, l;
+    int n, i, j, l;
     double k;
     cin >> n;
     long double* cosvalues = new long double[N];

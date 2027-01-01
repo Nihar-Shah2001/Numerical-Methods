@@ -104,6 +104,7 @@ void TournamentSelectionOperation(short int popsize, long double* error,
     long double* binarycopyD = new long double[l * popsize / 2];
     long double* binarycopyE = new long double[l * popsize / 2];
     long double* binarycopyF = new long double[l * popsize / 2];
+    vect.reserve(popsize);
     for (int i = 0; i < popsize; i++)
     {
         vect.push_back(make_pair(i, error[i]));
@@ -111,7 +112,7 @@ void TournamentSelectionOperation(short int popsize, long double* error,
     vector<pair<int, long double>> result;
     while (!(vect.empty()))
     {
-        srand(time(0));
+        srand(time(nullptr));
         int i = rand() % vect.size();
         int j = rand() % vect.size();
         if (i != j)
@@ -200,7 +201,7 @@ void SinglePointCrossover(long double* InitialbinarypopB, long double* Initialbi
             vectF[i].push_back(InitialbinarypopF[i * l + j]);
         }
     }
-    srand(time(0));
+    srand(time(nullptr));
     while (!vectB.empty())
     {
         int j = rand() % vectB.size();
@@ -233,7 +234,7 @@ void SinglePointCrossover(long double* InitialbinarypopB, long double* Initialbi
             vectB.erase(vectB.begin() + j);
         }
     }
-    srand(time(0));
+    srand(time(nullptr));
     while (!vectC.empty())
     {
         int j = rand() % vectC.size();
@@ -266,7 +267,7 @@ void SinglePointCrossover(long double* InitialbinarypopB, long double* Initialbi
             vectC.erase(vectC.begin() + j);
         }
     }
-    srand(time(0));
+    srand(time(nullptr));
     while (!vectD.empty())
     {
         int j = rand() % vectD.size();
@@ -299,7 +300,7 @@ void SinglePointCrossover(long double* InitialbinarypopB, long double* Initialbi
             vectD.erase(vectD.begin() + j);
         }
     }
-    srand(time(0));
+    srand(time(nullptr));
     while (!vectE.empty())
     {
         int j = rand() % vectE.size();
@@ -332,7 +333,7 @@ void SinglePointCrossover(long double* InitialbinarypopB, long double* Initialbi
             vectE.erase(vectE.begin() + j);
         }
     }
-    srand(time(0));
+    srand(time(nullptr));
     while (!vectF.empty())
     {
         int j = rand() % vectF.size();
@@ -370,7 +371,7 @@ void BitwiseMutation(long double* InitialbinarypopB, long double* Initialbinaryp
                      long double* InitialbinarypopD, long double* InitialbinarypopE,
                      long double* InitialbinarypopF, short int popsize, short int l)
 {
-    srand(time(0));
+    srand(time(nullptr));
     for (int i = 0; i < popsize; i++)
     {
         int j = rand() % 11;
@@ -523,7 +524,6 @@ int main()
     precisionF = ((upperboundF - lowerboundF) / (pow(2, l) - 1));
     cout << "\nEnter the Population Size: ";
     cin >> popsize;
-    long double* Error = new long double[popsize];
     long double* DecisionVariableB = new long double[popsize];
     long double* DecisionVariableC = new long double[popsize];
     long double* DecisionVariableD = new long double[popsize];
@@ -534,7 +534,7 @@ int main()
     long double* InitialbinarypopD = new long double[l * popsize];
     long double* InitialbinarypopE = new long double[l * popsize];
     long double* InitialbinarypopF = new long double[l * popsize];
-    srand(time(0));
+    srand(time(nullptr));
     for (int i = 0; i < (l * popsize); i++) //Initializing binary Population
     {
         InitialbinarypopB[i] = rand() % 2;
@@ -544,7 +544,6 @@ int main()
         InitialbinarypopF[i] = rand() % 2;
     }
     cout << "\n";
-    int j = 0;
     VariableCreation(popsize, DecisionVariableB, DecisionVariableC, DecisionVariableD,
                      DecisionVariableE, DecisionVariableF, InitialbinarypopB, InitialbinarypopC,
                      InitialbinarypopD, InitialbinarypopE, InitialbinarypopF, l, lowerboundB,
