@@ -16,10 +16,10 @@ The net flow of every alternative and the best one are written to `Results.txt`.
 
 ## Example
 
-With the same input files as the TOPSIS example:
+From the repository root, with the same input files as the TOPSIS example:
 
 ```sh
-g++ -std=c++17 PROMOTHEE.cpp -o promethee
-printf '3 4\n' | ./promethee && cat Results.txt
+make
+printf '3 4\n' | ./build/promethee && cat Results.txt
 # ... The Best Alternative is of number: 3 and the value is: 0.075
 ```

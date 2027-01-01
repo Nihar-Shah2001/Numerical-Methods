@@ -10,8 +10,11 @@ After the last generation it prints the best parameters and the relative error a
 
 Input: a `Data.txt` file in the working directory with one row per data point, `φ H τ M` (not included in this repository). The number of data points, the string length, the bounds for each parameter, the population size and the number of generations are read from the terminal.
 
+From the repository root, with `Data.txt` there:
+
 ```sh
-g++ -std=c++17 "Genetic Algorithm.cpp" -o ga && ./ga
+make
+./build/genetic_algorithm
 ```
 
 Written as part of an undergraduate research project at Nirma University.

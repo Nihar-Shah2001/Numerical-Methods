@@ -1,40 +1,44 @@
 # Numerical Methods
 
-Small numerical and optimisation programs in C++ that I wrote during my undergraduate degree (Mechanical Engineering, Nirma University). Each folder holds one self-contained program that reads its inputs from the terminal or from text files.
+Small numerical and optimisation programs in C++ that I wrote during my undergraduate degree (Mechanical Engineering, Nirma University). The programs are grouped by topic into three folders. Each one is a single self-contained source file that reads its inputs from the terminal or from text files.
 
-## Numerical methods
+## Numerical methods: [`numerical-methods/`](numerical-methods/)
 
 | Folder | What it does |
 |---|---|
-| [`bisection-method/`](bisection-method/) | Finds a root of a nonlinear function by bisection, printing each iteration's interval. |
-| [`fourier-series/`](fourier-series/) | Fourier series coefficients of a continuous function (trapezoidal integration) and of tabulated data (harmonic analysis). |
-| [`collatz-conjecture/`](collatz-conjecture/) | Writes the Collatz stopping time of every integer from 2 to 9999 to `Collatzfile.txt`. |
+| [`bisection-method/`](numerical-methods/bisection-method/) | Finds a root of a nonlinear function by bisection, printing each iteration's interval. |
+| [`fourier-series/`](numerical-methods/fourier-series/) | Fourier series coefficients of a continuous function (trapezoidal integration) and of tabulated data (harmonic analysis). |
+| [`collatz-conjecture/`](numerical-methods/collatz-conjecture/) | Writes the Collatz stopping time of every integer from 2 to 9999 to `Collatzfile.txt`. |
 
-## Optimisation and model fitting
+## Optimisation and model fitting: [`model-fitting/`](model-fitting/)
 
 Part of an undergraduate research project on magnetorheological fluids: both programs fit the five parameters (B–F) of a shear-stress model to measured data.
 
 | Folder | What it does |
 |---|---|
-| [`parameter-grid-search/`](parameter-grid-search/) | Exhaustive grid search, minimising the total absolute error. |
-| [`genetic-algorithm/`](genetic-algorithm/) | Binary-coded genetic algorithm with tournament selection, single-point crossover and bitwise mutation. |
+| [`parameter-grid-search/`](model-fitting/parameter-grid-search/) | Exhaustive grid search, minimising the total absolute error. |
+| [`genetic-algorithm/`](model-fitting/genetic-algorithm/) | Binary-coded genetic algorithm with tournament selection, single-point crossover and bitwise mutation. |
 
-## Multi-criteria decision making
+## Multi-criteria decision making: [`decision-making/`](decision-making/)
 
 | Folder | What it does |
 |---|---|
-| [`topsis/`](topsis/) | Ranks alternatives by closeness to the ideal and negative-ideal solutions. |
-| [`promethee/`](promethee/) | Ranks alternatives by net outranking flow from weighted pairwise preferences. |
+| [`topsis/`](decision-making/topsis/) | Ranks alternatives by closeness to the ideal and negative-ideal solutions. |
+| [`promethee/`](decision-making/promethee/) | Ranks alternatives by net outranking flow from weighted pairwise preferences. |
 
 ## Build and run
 
-Any C++17 compiler works:
+With `make` and any C++17 compiler:
 
 ```sh
-g++ -std=c++17 "bisection-method/Bisection Method.cpp" -o bisection && ./bisection
+make                # builds every program into build/
+./build/bisection   # each program is named after its source file
+make clean          # removes build/
 ```
 
-Each folder's README gives its inputs and an example.
+Programs that use text files read and write them in the directory you run them from.
+
+Each program's README gives its inputs and an example.
 
 ## History
 

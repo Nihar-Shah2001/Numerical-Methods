@@ -12,3 +12,10 @@ to measured data by trying every combination on a user-defined grid, keeping the
 Input: a `Data.txt` file in the working directory with one row per data point, `φ H τ M`. That data file is not included in this repository. Bounds and grid divisions for each parameter are read from the terminal.
 
 Written as part of an undergraduate research project at Nirma University.
+
+From the repository root, with `Data.txt` there:
+
+```sh
+make
+./build/grid_search
+```
