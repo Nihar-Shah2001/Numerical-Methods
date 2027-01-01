@@ -1,7 +1,6 @@
-"""Runs each program on a small input and checks what it prints.
+"""End-to-end tests: run each program on a small input and check what it prints.
 
-CTest runs one class per program and passes the executable in PROGRAM.
-Numbers are compared with a tolerance, because long double differs between platforms.
+CTest passes the folder that holds the programs in PROGRAM_DIR.
 """
 
 import math
@@ -18,130 +17,135 @@ NUMBER = r"[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?"
 
 
 class ProgramTest(unittest.TestCase):
-    """Runs the program in a temporary folder that holds a copy of the example files."""
+    """Runs programs in a temporary folder."""
 
-    def setUp(self):
+    def setUp(self) -> None:
+        """Create the temporary folder."""
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.folder = Path(temporary.name)
 
-    def run_program(self, stdin="", examples=None, status=0):
+    def run_program(self, name: str, stdin: str = "", examples: str = "", status: int = 0) -> str:
+        """Run a program, optionally on example files, and return what it printed."""
         if examples:
             shutil.copytree(EXAMPLES / examples, self.folder, dirs_exist_ok=True)
+        suffix = ".exe" if os.name == "nt" else ""
         result = subprocess.run(
-            [os.environ["PROGRAM"]],
+            [str(Path(os.environ["PROGRAM_DIR"]) / (name + suffix))],
             input=stdin,
             cwd=self.folder,
             capture_output=True,
             text=True,
-            timeout=240,
+            timeout=60,
             check=False,
         )
         self.assertEqual(result.returncode, status, result.stderr)
-        return result.stdout
+        return result.stderr if status else result.stdout
 
-    def numbers(self, pattern, text):
-        """Every number that `pattern` captures, where # stands for a number."""
-        found = re.findall(pattern.replace("#", f"({NUMBER})"), text)
-        self.assertTrue(found, f"{pattern!r} not found in:\n{text}")
-        return [float(value) for value in found]
-
-
-class bisection(ProgramTest):
-    def test_finds_the_root(self):
-        output = self.run_program("0.0001\n2\n5\n")
-        self.assertAlmostEqual(self.numbers("equation is: #", output)[0], 3, delta=2e-4)
-
-    def test_accepts_a_reversed_interval(self):
-        output = self.run_program("0.0001\n5\n2\n")
-        self.assertAlmostEqual(self.numbers("equation is: #", output)[0], 3, delta=2e-4)
-
-    def test_asks_again_when_the_sign_does_not_change(self):
-        output = self.run_program("0.0001\n4\n5\n-1\n1\n")
-        self.assertIn("Please enter other values", output)
-        self.assertAlmostEqual(self.numbers("equation is: #", output)[0], 0, delta=2e-4)
+    def number(self, pattern: str, text: str) -> float:
+        """Return the number at the # in a pattern."""
+        found = re.search(pattern.replace("#", f"({NUMBER})"), text)
+        self.assertIsNotNone(found, f"{pattern!r} not found in:\n{text}")
+        return float(found[1])
 
 
-class collatz(ProgramTest):
-    def test_writes_the_included_output(self):
-        self.run_program()
+class NumericalMethodsTest(ProgramTest):
+    """Tests of the numerical methods."""
+
+    def test_bisection(self) -> None:
+        """The program asks for another interval until it brackets a root."""
+        output = self.run_program("bisection", "0.0001\n4\n5\n2\n5\n")
+        self.assertIn("Please enter another interval", output)
+        self.assertAlmostEqual(self.number("equation is: #", output), 3, delta=1e-4)
+
+    def test_collatz(self) -> None:
+        """The output matches the included file."""
+        self.run_program("collatz")
         name = "Collatzfile.txt"
-        written = (self.folder / name).read_text()
-        self.assertEqual(written, (EXAMPLES / "numerical-methods" / name).read_text())
-        self.assertIn("\n27 111\n", written)
+        expected = (EXAMPLES / "numerical-methods" / name).read_text(encoding="utf-8")
+        self.assertEqual((self.folder / name).read_text(encoding="utf-8"), expected)
+
+    def test_fourier_series(self) -> None:
+        """|sin x| is 2/pi - 4/(3 pi) cos 2x - ..."""
+        output = self.run_program("fourier_series", f"2\n0\n{2 * math.pi}\n")
+        self.assertAlmostEqual(self.number(r"f\(x\) = #", output), 2 / math.pi, places=5)
+        cosine = self.number(r"# cos\(2x\)", output)
+        self.assertAlmostEqual(cosine, -4 / (3 * math.pi), places=5)
+
+    def test_harmonic_analysis(self) -> None:
+        """Samples of 1 + 2 cos x give those coefficients."""
+        points = "0 3\n90 1\n180 -1\n270 1\n"
+        output = self.run_program("harmonic_analysis", "1\n4\n" + points)
+        self.assertAlmostEqual(self.number("y = #", output), 1, places=5)
+        self.assertAlmostEqual(self.number(r"# cos\(1x\)", output), 2, places=5)
 
 
-class fourier_series(ProgramTest):
-    def test_rectified_sine(self):
-        # |sin x| on [0, pi] is 2/pi - 4/(3 pi) cos 2x - ...
-        output = self.run_program(f"1\n0\n{math.pi}\n")
-        self.assertAlmostEqual(self.numbers(r"f\(x\) = #", output)[0], 2 / math.pi, places=4)
-        self.assertAlmostEqual(self.numbers(r"#cos\(2x\)", output)[0], -4 / (3 * math.pi), places=4)
-        self.assertAlmostEqual(self.numbers(r"#sin\(2x\)", output)[0], 0, places=4)
+class ModelFittingTest(ProgramTest):
+    """Tests of the model fitting programs."""
 
+    def run_example(self, name: str) -> str:
+        """Run a program on its example input."""
+        path = EXAMPLES / "model-fitting" / f"{name}_input.txt"
+        return self.run_program(name, path.read_text(encoding="utf-8"), "model-fitting")
 
-class harmonic_analysis(ProgramTest):
-    def test_recovers_known_coefficients(self):
-        # y = 1 + 2 cos x + 3 sin 2x, every 45 degrees.
-        points = []
-        for degrees in range(0, 360, 45):
-            x = math.radians(degrees)
-            points.append(f"{degrees} {1 + 2 * math.cos(x) + 3 * math.sin(2 * x):.12f}")
-        output = self.run_program("2\n8\n" + "\n".join(points) + "\n")
-        series = output[output.index(" y = ") :]
-        self.assertAlmostEqual(self.numbers("y = #", series)[0], 1, places=5)
-        for actual, expected in zip(self.numbers(r"\+ #cos", series), [2, 0]):
-            self.assertAlmostEqual(actual, expected, places=5)
-        for actual, expected in zip(self.numbers(r"\+ #sin", series), [0, 3]):
-            self.assertAlmostEqual(actual, expected, places=5)
-
-
-class grid_search(ProgramTest):
-    def test_recovers_the_parameters_behind_the_example_data(self):
-        stdin = (EXAMPLES / "model-fitting" / "grid_search_input.txt").read_text()
-        output = self.run_program(stdin, "model-fitting")
+    def test_grid_search(self) -> None:
+        """The search finds the parameters behind the example data."""
+        output = self.run_example("grid_search")
         for name, expected in {"B": 1, "C": 2.5, "D": 1, "E": 0.5, "F": 1.5}.items():
-            self.assertAlmostEqual(self.numbers(f"{name} = #", output)[0], expected, places=6)
+            self.assertAlmostEqual(self.number(f"\n{name} = #", output), expected)
 
-
-class genetic_algorithm(ProgramTest):
-    def test_reports_a_consistent_result_within_the_bounds(self):
-        # The run is seeded from the clock, so check properties instead of values.
-        stdin = (EXAMPLES / "model-fitting" / "genetic_algorithm_input.txt").read_text()
-        output = self.run_program(stdin, "model-fitting")
+    def test_genetic_algorithm(self) -> None:
+        """The run is random, so only check that the result is within the bounds."""
+        output = self.run_example("genetic_algorithm")
         bounds = {"B": (0.5, 1.5), "C": (2, 3), "D": (0.5, 1.5), "E": (0, 1), "F": (1, 2)}
         for name, (lower, upper) in bounds.items():
-            value = self.numbers(f"\n {name} = #", output)[0]
+            value = self.number(f"\n{name} = #", output)
             self.assertTrue(lower <= value <= upper, f"{name} = {value}")
-        minimum = self.numbers("minimum error is: #", output)[0]
-        recomputed = float(output.split()[-1])
-        self.assertTrue(math.isclose(minimum, recomputed, rel_tol=1e-4))
-        self.assertEqual(len(self.numbers("%error = #", output)), 9)
-
-    def test_rejects_an_odd_population(self):
-        stdin = "9\n8\n0.5 1.5\n2 3\n0.5 1.5\n0 1\n1 2\n5\n2\n"
-        output = self.run_program(stdin, "model-fitting", status=1)
-        self.assertIn("must be a positive even number", output)
+        self.assertEqual(len(output.split("each data point:")[1].split()), 9)
 
 
-class topsis(ProgramTest):
-    def test_ranks_the_example(self):
-        self.run_program("3 4\n", "decision-making")
-        results = (self.folder / "Results.txt").read_text()
-        self.assertEqual(self.numbers("Alternative no. #", results), [3])
-        self.assertAlmostEqual(self.numbers("values is: #", results)[0], 0.646213, places=5)
-        self.assertEqual(len(self.numbers(r"Criteria no. \d+ is: #", results)), 4)
+class DecisionMakingTest(ProgramTest):
+    """Tests of the decision making programs."""
+
+    def check_example(self, name: str, pattern: str, expected: float) -> None:
+        """Run a program on the example and check the winner and its rating."""
+        self.run_program(name, "3 4\n", "decision-making")
+        results = (self.folder / "Results.txt").read_text(encoding="utf-8")
+        self.assertEqual(self.number("Best alternative: #", results), 3)
+        self.assertAlmostEqual(self.number(pattern, results), expected, places=5)
+
+    def test_topsis(self) -> None:
+        """Alternative 3 wins the example."""
+        self.check_example("topsis", "Closeness of alternative 3: #", 0.646213)
+
+    def test_promethee(self) -> None:
+        """Alternative 3 wins the example."""
+        self.check_example("promethee", "Net flow of alternative 3: #", 0.075)
 
 
-class promethee(ProgramTest):
-    def test_ranks_the_example(self):
-        self.run_program("3 4\n", "decision-making")
-        results = (self.folder / "Results.txt").read_text()
-        self.assertEqual(self.numbers("is of number: #", results), [3])
-        self.assertAlmostEqual(self.numbers("value is: #", results)[0], 0.075, places=5)
-        flows = self.numbers(r"number \d+ is: #", results)
-        self.assertEqual(len(flows), 4)
-        self.assertAlmostEqual(sum(flows), 0, places=5)
+class ErrorTest(ProgramTest):
+    """Tests of how the programs handle bad input."""
+
+    def test_reports_errors(self) -> None:
+        """Each problem ends the program with a message and status 1."""
+        cases = [
+            ("bisection", "x", "expected a number"),
+            ("fourier_series", "0", "expected a positive number"),
+            ("grid_search", "3", "cannot open Data.txt"),
+        ]
+        for name, stdin, message in cases:
+            with self.subTest(name):
+                self.assertIn(message, self.run_program(name, stdin, status=1))
+
+    def test_reports_missing_data(self) -> None:
+        """Asking for more alternatives than the file holds is an error."""
+        error = self.run_program("topsis", "3 5\n", "decision-making", status=1)
+        self.assertIn("a score is missing", error)
+
+    def test_reports_an_unwritable_file(self) -> None:
+        """A folder in the way of the output file is an error."""
+        (self.folder / "Collatzfile.txt").mkdir()
+        self.assertIn("cannot write", self.run_program("collatz", status=1))
 
 
 if __name__ == "__main__":

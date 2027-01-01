@@ -1,1 +1,14 @@
 line-length = 100
+target-version = "py38"
+
+[lint]
+select = ["ALL"]
+ignore = [
+  "COM812", # Clashes with the formatter.
+  "CPY001", # The license is in LICENSE.
+  "D203",   # Clashes with D211.
+  "D213",   # Clashes with D212.
+  "INP001", # tests/ is not a package.
+  "PT009",  # The tests use unittest, which needs nothing installed.
+  "S603",   # The tests run the programs they were just built with.
+]
