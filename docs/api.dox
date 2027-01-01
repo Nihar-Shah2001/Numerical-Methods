@@ -1,0 +1,32 @@
+/**
+@mainpage
+
+Reference for the C++ library behind the programs. Everything is in the namespace @ref numerical,
+and each method has its own header:
+
+| Header | Contents |
+|---|---|
+| bisection.hpp | Root finding |
+| collatz.hpp | Collatz stopping times |
+| fourier.hpp | Fourier series of functions and of tabulated data |
+| shear_stress_model.hpp | The model fitted by the two searches |
+| grid_search.hpp | Exhaustive search |
+| genetic_algorithm.hpp | Genetic algorithm |
+| decision_problem.hpp | Input shared by the decision making methods |
+| topsis.hpp | TOPSIS |
+| promethee.hpp | PROMETHEE |
+
+The methods, their limits and how to run the programs are described in the repository's docs folder.
+*/
+
+/// @namespace numerical
+/// Numerical, optimisation and decision making methods.
+
+/// @namespace console
+/// Terminal and file handling for the programs.
+
+/// @namespace check
+/// Checks for the unit tests.
+
+/// @namespace model_data
+/// Synthetic measurements for the fitting tests.

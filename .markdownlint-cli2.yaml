@@ -1,0 +1,6 @@
+globs: ["**/*.md"]
+ignores: ["build*/**", ".venv/**", ".github/pull_request_template.md"]
+config:
+  MD013: false # Paragraphs are one line each, and editors wrap them.
+  MD024: { siblings_only: true }
+  MD060: false # Table pipes need not line up.

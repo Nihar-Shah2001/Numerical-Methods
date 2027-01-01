@@ -1,0 +1,21 @@
+# Built with `cmake --build build --target docs`. Any missing or wrong comment is an error.
+PROJECT_NAME           = "Numerical Methods"
+PROJECT_BRIEF          = "Numerical, optimisation and decision making methods in C++"
+OUTPUT_DIRECTORY       = $(DOCS_OUTPUT)
+INPUT                  = include apps tests/unit docs/api.dox
+FILE_PATTERNS          = *.hpp *.dox
+RECURSIVE              = YES
+STRIP_FROM_PATH        = include
+STRIP_FROM_INC_PATH    = include
+GENERATE_LATEX         = NO
+HAVE_DOT               = YES
+DOT_IMAGE_FORMAT       = svg
+JAVADOC_AUTOBRIEF      = YES
+SORT_MEMBER_DOCS       = NO
+DISABLE_INDEX          = NO
+GENERATE_TREEVIEW      = YES
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_INCOMPLETE_DOC = YES
+WARN_NO_PARAMDOC       = YES
+WARN_AS_ERROR          = FAIL_ON_WARNINGS
