@@ -10,7 +10,7 @@
 #include <vector>
 constexpr auto a1 = 5678.83;
 constexpr auto a2 = 0.212;
-constexpr auto mu0 = 1.26e-06;
+constexpr auto mu0 = 1.257e-06;
 using namespace std;
 long double* total_error(long double* phi, long double* H, long double* tau, long double* M,
                          short int datapoints, long double* DecisionVariableB,
@@ -112,7 +112,6 @@ void TournamentSelectionOperation(short int popsize, long double* error,
     vector<pair<int, long double>> result;
     while (!(vect.empty()))
     {
-        srand(time(nullptr));
         int i = rand() % vect.size();
         int j = rand() % vect.size();
         if (i != j)
@@ -201,7 +200,6 @@ void SinglePointCrossover(long double* InitialbinarypopB, long double* Initialbi
             vectF[i].push_back(InitialbinarypopF[i * l + j]);
         }
     }
-    srand(time(nullptr));
     while (!vectB.empty())
     {
         int j = rand() % vectB.size();
@@ -234,7 +232,6 @@ void SinglePointCrossover(long double* InitialbinarypopB, long double* Initialbi
             vectB.erase(vectB.begin() + j);
         }
     }
-    srand(time(nullptr));
     while (!vectC.empty())
     {
         int j = rand() % vectC.size();
@@ -267,7 +264,6 @@ void SinglePointCrossover(long double* InitialbinarypopB, long double* Initialbi
             vectC.erase(vectC.begin() + j);
         }
     }
-    srand(time(nullptr));
     while (!vectD.empty())
     {
         int j = rand() % vectD.size();
@@ -300,7 +296,6 @@ void SinglePointCrossover(long double* InitialbinarypopB, long double* Initialbi
             vectD.erase(vectD.begin() + j);
         }
     }
-    srand(time(nullptr));
     while (!vectE.empty())
     {
         int j = rand() % vectE.size();
@@ -333,7 +328,6 @@ void SinglePointCrossover(long double* InitialbinarypopB, long double* Initialbi
             vectE.erase(vectE.begin() + j);
         }
     }
-    srand(time(nullptr));
     while (!vectF.empty())
     {
         int j = rand() % vectF.size();
@@ -371,7 +365,6 @@ void BitwiseMutation(long double* InitialbinarypopB, long double* Initialbinaryp
                      long double* InitialbinarypopD, long double* InitialbinarypopE,
                      long double* InitialbinarypopF, short int popsize, short int l)
 {
-    srand(time(nullptr));
     for (int i = 0; i < popsize; i++)
     {
         int j = rand() % 11;
@@ -522,8 +515,13 @@ int main()
     precisionD = ((upperboundD - lowerboundD) / (pow(2, l) - 1));
     precisionE = ((upperboundE - lowerboundE) / (pow(2, l) - 1));
     precisionF = ((upperboundF - lowerboundF) / (pow(2, l) - 1));
-    cout << "\nEnter the Population Size: ";
+    cout << "\nEnter the Population Size(even): ";
     cin >> popsize;
+    if (!cin || popsize < 2 || popsize % 2 != 0)
+    {
+        cout << "Error: the population size must be a positive even number.\n";
+        return 1;
+    }
     long double* DecisionVariableB = new long double[popsize];
     long double* DecisionVariableC = new long double[popsize];
     long double* DecisionVariableD = new long double[popsize];

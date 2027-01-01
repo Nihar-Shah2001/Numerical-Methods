@@ -15,7 +15,7 @@ After the last generation it prints the best parameters in the population and th
 - `Data.txt` in the working directory, in the same format as the grid search.
 - Typed in the terminal: the number of data points, the string length, the lower and upper bound of each parameter from B to F, the population size and the number of generations.
 
-The population size must be even, or the program never finishes.
+The population size must be even, because selection and crossover work on pairs.
 
 ## Example
 
@@ -24,6 +24,6 @@ cd examples/model-fitting
 ../../build/genetic_algorithm < genetic_algorithm_input.txt
 ```
 
-This is a tiny run that shows the input format. Results differ between runs, because the random numbers are seeded from the clock. Selection reseeds from the clock too, so a generation can take a second or more, even for a small population.
+This runs 100 generations of 50 candidates. Results differ between runs, because the random numbers are seeded from the clock.
 
 Written as part of an undergraduate research project at Nirma University.

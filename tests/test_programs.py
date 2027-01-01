@@ -25,7 +25,7 @@ class ProgramTest(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.folder = Path(temporary.name)
 
-    def run_program(self, stdin="", examples=None):
+    def run_program(self, stdin="", examples=None, status=0):
         if examples:
             shutil.copytree(EXAMPLES / examples, self.folder, dirs_exist_ok=True)
         result = subprocess.run(
@@ -36,7 +36,7 @@ class ProgramTest(unittest.TestCase):
             text=True,
             timeout=240,
         )
-        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.returncode, status, result.stderr)
         return result.stdout
 
     def numbers(self, pattern, text):
@@ -116,6 +116,11 @@ class genetic_algorithm(ProgramTest):
         recomputed = float(output.split()[-1])
         self.assertTrue(math.isclose(minimum, recomputed, rel_tol=1e-4))
         self.assertEqual(len(self.numbers("%error = #", output)), 9)
+
+    def test_rejects_an_odd_population(self):
+        stdin = "9\n8\n0.5 1.5\n2 3\n0.5 1.5\n0 1\n1 2\n5\n2\n"
+        output = self.run_program(stdin, "model-fitting", status=1)
+        self.assertIn("must be a positive even number", output)
 
 
 class topsis(ProgramTest):

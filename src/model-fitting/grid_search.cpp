@@ -5,7 +5,7 @@
 #include <math.h>
 constexpr auto a1 = 5678.83;
 constexpr auto a2 = 0.212;
-constexpr auto mu0 = 1.3e-06;
+constexpr auto mu0 = 1.257e-06;
 using namespace std;
 long double f(long double* phi, long double* H, long double* tau, long double* M,
               long int datapoints, long double B, long double C, long double D, long double E,
