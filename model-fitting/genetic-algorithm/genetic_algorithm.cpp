@@ -543,7 +543,7 @@ int main()
     long double* error = total_error(phi, H, tau, M, datapoints, DecisionVariableB, DecisionVariableC, DecisionVariableD, DecisionVariableE, DecisionVariableF, popsize);
     while (generations)
     {
-        TournamentSelectionOperation(popsize, error, DecisionVariableB, DecisionVariableC, DecisionVariableD, DecisionVariableE, DecisionVariableF, InitialbinarypopB, InitialbinarypopC, InitialbinarypopF, InitialbinarypopE, InitialbinarypopF, l);
+        TournamentSelectionOperation(popsize, error, DecisionVariableB, DecisionVariableC, DecisionVariableD, DecisionVariableE, DecisionVariableF, InitialbinarypopB, InitialbinarypopC, InitialbinarypopD, InitialbinarypopE, InitialbinarypopF, l);
         SinglePointCrossover(InitialbinarypopB, InitialbinarypopC, InitialbinarypopD, InitialbinarypopE, InitialbinarypopF, l, popsize);
         BitwiseMutation(InitialbinarypopB, InitialbinarypopC, InitialbinarypopD, InitialbinarypopE, InitialbinarypopF, popsize, l);
         VariableCreation(popsize, DecisionVariableB, DecisionVariableC, DecisionVariableD, DecisionVariableE, DecisionVariableF, InitialbinarypopB, InitialbinarypopC, InitialbinarypopD, InitialbinarypopE, InitialbinarypopF, l, lowerboundB, lowerboundC, lowerboundD, lowerboundE, lowerboundF, upperboundB, upperboundC, upperboundD, upperboundE, upperboundF);
