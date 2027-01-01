@@ -1,26 +1,31 @@
 // Collatz conjecture: writes the stopping time of every integer from 2 to 9999 to Collatzfile.txt.
 
+#include <cstdlib>
+#include <fstream>
 #include <iostream>
-#include<fstream>
-#include<cstdlib>
 using namespace std;
 
-int collatz(int n) {
+int collatz(int n)
+{
     int count = 0;
-    while (n != 1) {
+    while (n != 1)
+    {
         //cout << n << " ";
         count++;
-        if (n % 2 == 0) {
+        if (n % 2 == 0)
+        {
             n = n / 2;
         }
-        else {
+        else
+        {
             n = 3 * n + 1;
         }
     }
     return count;
 }
 
-int main() {
+int main()
+{
     ofstream fout;
     fout.open("Collatzfile.txt");
     if (fout.fail())

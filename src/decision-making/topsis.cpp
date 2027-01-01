@@ -1,12 +1,13 @@
 // TOPSIS: ranks alternatives by closeness to the ideal and negative-ideal solutions.
 
-#include <iostream>
-#include<fstream>
 #include <cmath>
+#include <fstream>
+#include <iostream>
 using namespace std;
 int main()
 {
-    cout << "TOPSIS: reads Data.txt, Quality.txt and Weights.txt from the current directory and writes Results.txt.\n";
+    cout << "TOPSIS: reads Data.txt, Quality.txt and Weights.txt from the current directory and "
+            "writes Results.txt.\n";
     unsigned short int Criterias, Decision_makers, p;
     cout << "Please enter the number of Criteias: ";
     cin >> Criterias;
@@ -46,7 +47,6 @@ int main()
         inweights >> weight1;
         quality[i] = quality1;
         inquality >> quality1;
-
     }
     indata.close();
     inquality.close();
@@ -65,7 +65,8 @@ int main()
     {
         for (j = 0; j < Decision_makers; j++)
         {
-            Decision_Matrix[i * Decision_makers + j] = ((weights[i]) * (Decision_Matrix[i * Decision_makers + j])) / (root[i]);
+            Decision_Matrix[i * Decision_makers + j] =
+                ((weights[i]) * (Decision_Matrix[i * Decision_makers + j])) / (root[i]);
         }
     }
     for (i = 0; i < Criterias; i++)
@@ -90,13 +91,17 @@ int main()
         {
             if (quality[i] == 1)
             {
-                ideal_solution[i * Decision_makers + j] = pow((Decision_Matrix[i * Decision_makers + j] - max[i]), 2);
-                negative_solution[i * Decision_makers + j] = pow(Decision_Matrix[i * Decision_makers + j] - min[i], 2);
+                ideal_solution[i * Decision_makers + j] =
+                    pow((Decision_Matrix[i * Decision_makers + j] - max[i]), 2);
+                negative_solution[i * Decision_makers + j] =
+                    pow(Decision_Matrix[i * Decision_makers + j] - min[i], 2);
             }
             else
             {
-                ideal_solution[i * Decision_makers + j] = pow(Decision_Matrix[i * Decision_makers + j] - min[i], 2);
-                negative_solution[i * Decision_makers + j] = pow(Decision_Matrix[i * Decision_makers + j] - max[i], 2);
+                ideal_solution[i * Decision_makers + j] =
+                    pow(Decision_Matrix[i * Decision_makers + j] - min[i], 2);
+                negative_solution[i * Decision_makers + j] =
+                    pow(Decision_Matrix[i * Decision_makers + j] - max[i], 2);
             }
         }
     }

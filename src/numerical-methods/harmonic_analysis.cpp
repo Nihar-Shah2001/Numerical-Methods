@@ -1,7 +1,7 @@
 // Fourier series up to the Nth harmonic from tabulated (x, y) points, x in degrees.
 
 #include <iostream>
-#include<math.h>
+#include <math.h>
 constexpr auto pi = 3.14159265;
 using namespace std;
 int main()
@@ -39,7 +39,8 @@ int main()
     {
         cosvalues[i] = 0;
         sinvalues[i] = 0;
-        cout << "\n\n \t cos(" << i + 1 << "x)" << "\t\t ycos(" << i + 1 << "x)" << "\t\t sin(" << i + 1 << "x)" << "\t\t ysin(" << i + 1 << "x)";
+        cout << "\n\n \t cos(" << i + 1 << "x)" << "\t\t ycos(" << i + 1 << "x)" << "\t\t sin("
+             << i + 1 << "x)" << "\t\t ysin(" << i + 1 << "x)";
         for (j = 0; j < n; j++)
         {
             cout << "\n \t" << cos((k + 1) * x[j] * (pi / 180));

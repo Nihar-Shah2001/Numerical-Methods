@@ -1,18 +1,22 @@
 // Genetic algorithm that fits the parameters B-F of an MR-fluid shear-stress model to measured data.
 
-#include <iostream>
 #include <fstream>
-#include<vector>
-#include<math.h>
-#include<map>
-#include<time.h>
-#include<stdio.h>
-#include<stdlib.h>
+#include <iostream>
+#include <map>
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include <vector>
 constexpr auto a1 = 5678.83;
 constexpr auto a2 = 0.212;
 constexpr auto mu0 = 1.26e-06;
 using namespace std;
-long double* total_error(long double* phi, long double* H, long double* tau, long double* M, short int datapoints, long double* DecisionVariableB, long double* DecisionVariableC, long double* DecisionVariableD, long double* DecisionVariableE, long double* DecisionVariableF, short int popsize)
+long double* total_error(long double* phi, long double* H, long double* tau, long double* M,
+                         short int datapoints, long double* DecisionVariableB,
+                         long double* DecisionVariableC, long double* DecisionVariableD,
+                         long double* DecisionVariableE, long double* DecisionVariableF,
+                         short int popsize)
 {
     long double error, A, taupredicted;
     long double* Error = new long double[popsize];
@@ -25,7 +29,9 @@ long double* total_error(long double* phi, long double* H, long double* tau, lon
             A = (H[j]) / (a1 * pow((phi[j] * M[j]), a2));
             //DecisionVariableB[i] = -1 * DecisionVariableB[i];
             //DecisionVariableD[i] = -1 * DecisionVariableD[i];
-            taupredicted = ((pow(A, DecisionVariableB[i])) / ((pow(A, DecisionVariableB[i])) + 1)) * ((DecisionVariableC[i]) * (pow(phi[j], DecisionVariableD[i])) * mu0 * (pow(M[j], DecisionVariableE[i]) * (pow(H[j], DecisionVariableF[i]))));
+            taupredicted = ((pow(A, DecisionVariableB[i])) / ((pow(A, DecisionVariableB[i])) + 1)) *
+                           ((DecisionVariableC[i]) * (pow(phi[j], DecisionVariableD[i])) * mu0 *
+                            (pow(M[j], DecisionVariableE[i]) * (pow(H[j], DecisionVariableF[i]))));
             //taupredicted = (A / (A + 1)) * 2.5 * phi[j] * mu0 * (pow(M[j], 0.5)) * (pow(H[j], 1.5));
             //cout << "\nA = " << A;
             //cout <<" \n  taupredicted = "<< taupredicted<<"\n";
@@ -45,27 +51,46 @@ long double DV(long double* Initialpop, int i, int j)
         k++;
         j--;
     }
-    return(DecodedValue);
+    return (DecodedValue);
 }
-void VariableCreation(short int popsize, long double* DecisionVariableB, long double* DecisionVariableC, long double* DecisionVariableD, long double* DecisionVariableE, long double* DecisionVariableF, long double* InitialbinarypopB, long double* InitialbinarypopC, long double* InitialbinarypopD, long double* InitialbinarypopE, long double* InitialbinarypopF, short int l, long double lowerboundB, long double lowerboundC, long double lowerboundD, long double lowerboundE, long double lowerboundF, long double upperboundB, long double upperboundC, long double upperboundD, long double upperboundE, long double upperboundF)
+void VariableCreation(short int popsize, long double* DecisionVariableB,
+                      long double* DecisionVariableC, long double* DecisionVariableD,
+                      long double* DecisionVariableE, long double* DecisionVariableF,
+                      long double* InitialbinarypopB, long double* InitialbinarypopC,
+                      long double* InitialbinarypopD, long double* InitialbinarypopE,
+                      long double* InitialbinarypopF, short int l, long double lowerboundB,
+                      long double lowerboundC, long double lowerboundD, long double lowerboundE,
+                      long double lowerboundF, long double upperboundB, long double upperboundC,
+                      long double upperboundD, long double upperboundE, long double upperboundF)
 {
     int j = 0;
     for (int i = 0; i < popsize; i++)
     {
-        DecisionVariableB[i] = lowerboundB + (((upperboundB - lowerboundB) / (pow(2, l) - 1)) * DV(InitialbinarypopB, j, j + l));
+        DecisionVariableB[i] = lowerboundB + (((upperboundB - lowerboundB) / (pow(2, l) - 1)) *
+                                              DV(InitialbinarypopB, j, j + l));
         //cout << DecisionVariableB[i] << "\n";
-        DecisionVariableC[i] = lowerboundC + (((upperboundC - lowerboundC) / (pow(2, l) - 1)) * DV(InitialbinarypopC, j, j + l));
+        DecisionVariableC[i] = lowerboundC + (((upperboundC - lowerboundC) / (pow(2, l) - 1)) *
+                                              DV(InitialbinarypopC, j, j + l));
         //cout << DecisionVariableC[i] << "\n";
-        DecisionVariableD[i] = lowerboundD + (((upperboundD - lowerboundD) / (pow(2, l) - 1)) * DV(InitialbinarypopD, j, j + l));
+        DecisionVariableD[i] = lowerboundD + (((upperboundD - lowerboundD) / (pow(2, l) - 1)) *
+                                              DV(InitialbinarypopD, j, j + l));
         //cout << DecisionVariableD[i] << "\n";
-        DecisionVariableE[i] = lowerboundE + (((upperboundE - lowerboundE) / (pow(2, l) - 1)) * DV(InitialbinarypopE, j, j + l));
+        DecisionVariableE[i] = lowerboundE + (((upperboundE - lowerboundE) / (pow(2, l) - 1)) *
+                                              DV(InitialbinarypopE, j, j + l));
         //cout << DecisionVariableE[i] << "\n";
-        DecisionVariableF[i] = lowerboundF + (((upperboundF - lowerboundF) / (pow(2, l) - 1)) * DV(InitialbinarypopF, j, j + l));
+        DecisionVariableF[i] = lowerboundF + (((upperboundF - lowerboundF) / (pow(2, l) - 1)) *
+                                              DV(InitialbinarypopF, j, j + l));
         //cout << DecisionVariableF[i] << "\n";
         j += l;
     }
 }
-void TournamentSelectionOperation(short int popsize, long double* error, long double* DecisionVariableB, long double* DecisionVariableC, long double* DecisionVariableD, long double* DecisionVariableE, long double* DecisionVariableF, long double* InitialbinarypopB, long double* InitialbinarypopC, long double* InitialbinarypopD, long double* InitialbinarypopE, long double* InitialbinarypopF, short int l)
+void TournamentSelectionOperation(short int popsize, long double* error,
+                                  long double* DecisionVariableB, long double* DecisionVariableC,
+                                  long double* DecisionVariableD, long double* DecisionVariableE,
+                                  long double* DecisionVariableF, long double* InitialbinarypopB,
+                                  long double* InitialbinarypopC, long double* InitialbinarypopD,
+                                  long double* InitialbinarypopE, long double* InitialbinarypopF,
+                                  short int l)
 {
     vector<pair<int, long double>> vect;
     long double* copyB = new long double[popsize / 2];
@@ -153,16 +178,17 @@ void TournamentSelectionOperation(short int popsize, long double* error, long do
         {
             j = 0;
         }
-
     }
 }
-void SinglePointCrossover(long double* InitialbinarypopB, long double* InitialbinarypopC, long double* InitialbinarypopD, long double* InitialbinarypopE, long double* InitialbinarypopF, short int l, short int popsize)
+void SinglePointCrossover(long double* InitialbinarypopB, long double* InitialbinarypopC,
+                          long double* InitialbinarypopD, long double* InitialbinarypopE,
+                          long double* InitialbinarypopF, short int l, short int popsize)
 {
-    vector<vector<long double>>vectB(popsize);
-    vector<vector<long double>>vectC(popsize);
-    vector<vector<long double>>vectD(popsize);
-    vector<vector<long double>>vectE(popsize);
-    vector<vector<long double>>vectF(popsize);
+    vector<vector<long double>> vectB(popsize);
+    vector<vector<long double>> vectC(popsize);
+    vector<vector<long double>> vectD(popsize);
+    vector<vector<long double>> vectE(popsize);
+    vector<vector<long double>> vectF(popsize);
     for (int i = 0; i < popsize; i++)
     {
         for (int j = 0; j < l; j++)
@@ -228,7 +254,6 @@ void SinglePointCrossover(long double* InitialbinarypopB, long double* Initialbi
                 InitialbinarypopC[j * l + i] = vectC[j][i];
                 InitialbinarypopC[k * l + i] = vectC[k][i];
             }
-
         }
         if (j > k)
         {
@@ -341,7 +366,9 @@ void SinglePointCrossover(long double* InitialbinarypopB, long double* Initialbi
         }
     }
 }
-void BitwiseMutation(long double* InitialbinarypopB, long double* InitialbinarypopC, long double* InitialbinarypopD, long double* InitialbinarypopE, long double* InitialbinarypopF, short int popsize, short int l)
+void BitwiseMutation(long double* InitialbinarypopB, long double* InitialbinarypopC,
+                     long double* InitialbinarypopD, long double* InitialbinarypopE,
+                     long double* InitialbinarypopF, short int popsize, short int l)
 {
     srand(time(0));
     for (int i = 0; i < popsize; i++)
@@ -447,7 +474,7 @@ int main()
     long double data;
     indata.open("Data.txt");
     indata >> data;
-    for (int i = 0; i < datapoints; i++)                 //Takes Input from File Location Entered.
+    for (int i = 0; i < datapoints; i++) //Takes Input from File Location Entered.
     {
         phi[i] = data;
         indata >> data;
@@ -463,7 +490,8 @@ int main()
     {
         cout << phi[i] << "  " << H[i] << "  " << tau[i] << "  " << M[i] << "  "<<"\n";
     } */          //This is for checking whether the input is proper or not!!.
-    long double lowerboundB, lowerboundC, lowerboundD, lowerboundE, upperboundB, upperboundC, upperboundD, upperboundE, lowerboundF, upperboundF;
+    long double lowerboundB, lowerboundC, lowerboundD, lowerboundE, upperboundB, upperboundC,
+        upperboundD, upperboundE, lowerboundF, upperboundF;
     short int l;
     long double precisionB, precisionC, precisionD, precisionE, precisionF;
     cout << "Enter the String Length(even): ";
@@ -507,7 +535,7 @@ int main()
     long double* InitialbinarypopE = new long double[l * popsize];
     long double* InitialbinarypopF = new long double[l * popsize];
     srand(time(0));
-    for (int i = 0; i < (l * popsize); i++)                       //Initializing binary Population
+    for (int i = 0; i < (l * popsize); i++) //Initializing binary Population
     {
         InitialbinarypopB[i] = rand() % 2;
         InitialbinarypopC[i] = rand() % 2;
@@ -517,7 +545,11 @@ int main()
     }
     cout << "\n";
     int j = 0;
-    VariableCreation(popsize, DecisionVariableB, DecisionVariableC, DecisionVariableD, DecisionVariableE, DecisionVariableF, InitialbinarypopB, InitialbinarypopC, InitialbinarypopD, InitialbinarypopE, InitialbinarypopF, l, lowerboundB, lowerboundC, lowerboundD, lowerboundE, lowerboundF, upperboundB, upperboundC, upperboundD, upperboundE, upperboundF);
+    VariableCreation(popsize, DecisionVariableB, DecisionVariableC, DecisionVariableD,
+                     DecisionVariableE, DecisionVariableF, InitialbinarypopB, InitialbinarypopC,
+                     InitialbinarypopD, InitialbinarypopE, InitialbinarypopF, l, lowerboundB,
+                     lowerboundC, lowerboundD, lowerboundE, lowerboundF, upperboundB, upperboundC,
+                     upperboundD, upperboundE, upperboundF);
     /*for (int i = 0; i < popsize; i++)
     {
         DecisionVariableB[i] = lowerboundB + (((upperboundB - lowerboundB) / (pow(2, l) - 1)) * DV(InitialbinarypopB, j, j + l));
@@ -540,14 +572,26 @@ int main()
     cout << "\nPrecision of D = " << precisionD;
     cout << "\nPrecision of E = " << precisionE;
     cout << "\nPrecision of F = " << precisionF;
-    long double* error = total_error(phi, H, tau, M, datapoints, DecisionVariableB, DecisionVariableC, DecisionVariableD, DecisionVariableE, DecisionVariableF, popsize);
+    long double* error =
+        total_error(phi, H, tau, M, datapoints, DecisionVariableB, DecisionVariableC,
+                    DecisionVariableD, DecisionVariableE, DecisionVariableF, popsize);
     while (generations)
     {
-        TournamentSelectionOperation(popsize, error, DecisionVariableB, DecisionVariableC, DecisionVariableD, DecisionVariableE, DecisionVariableF, InitialbinarypopB, InitialbinarypopC, InitialbinarypopD, InitialbinarypopE, InitialbinarypopF, l);
-        SinglePointCrossover(InitialbinarypopB, InitialbinarypopC, InitialbinarypopD, InitialbinarypopE, InitialbinarypopF, l, popsize);
-        BitwiseMutation(InitialbinarypopB, InitialbinarypopC, InitialbinarypopD, InitialbinarypopE, InitialbinarypopF, popsize, l);
-        VariableCreation(popsize, DecisionVariableB, DecisionVariableC, DecisionVariableD, DecisionVariableE, DecisionVariableF, InitialbinarypopB, InitialbinarypopC, InitialbinarypopD, InitialbinarypopE, InitialbinarypopF, l, lowerboundB, lowerboundC, lowerboundD, lowerboundE, lowerboundF, upperboundB, upperboundC, upperboundD, upperboundE, upperboundF);
-        error = total_error(phi, H, tau, M, datapoints, DecisionVariableB, DecisionVariableC, DecisionVariableD, DecisionVariableE, DecisionVariableF, popsize);
+        TournamentSelectionOperation(popsize, error, DecisionVariableB, DecisionVariableC,
+                                     DecisionVariableD, DecisionVariableE, DecisionVariableF,
+                                     InitialbinarypopB, InitialbinarypopC, InitialbinarypopD,
+                                     InitialbinarypopE, InitialbinarypopF, l);
+        SinglePointCrossover(InitialbinarypopB, InitialbinarypopC, InitialbinarypopD,
+                             InitialbinarypopE, InitialbinarypopF, l, popsize);
+        BitwiseMutation(InitialbinarypopB, InitialbinarypopC, InitialbinarypopD, InitialbinarypopE,
+                        InitialbinarypopF, popsize, l);
+        VariableCreation(popsize, DecisionVariableB, DecisionVariableC, DecisionVariableD,
+                         DecisionVariableE, DecisionVariableF, InitialbinarypopB, InitialbinarypopC,
+                         InitialbinarypopD, InitialbinarypopE, InitialbinarypopF, l, lowerboundB,
+                         lowerboundC, lowerboundD, lowerboundE, lowerboundF, upperboundB,
+                         upperboundC, upperboundD, upperboundE, upperboundF);
+        error = total_error(phi, H, tau, M, datapoints, DecisionVariableB, DecisionVariableC,
+                            DecisionVariableD, DecisionVariableE, DecisionVariableF, popsize);
         generations--;
     }
     /*for (int i = 0; i < popsize; i++)
@@ -584,7 +628,10 @@ int main()
     for (int j = 0; j < datapoints; j++)
     {
         Aval = (H[j]) / (a1 * pow((phi[j] * M[j]), a2));
-        taupred = ((pow(Aval, DecisionVariableB[minval])) / ((pow(Aval, DecisionVariableB[minval])) + 1)) * ((DecisionVariableC[minval]) * (pow(phi[j], DecisionVariableD[minval])) * mu0 * (pow(M[j], DecisionVariableE[minval]) * (pow(H[j], DecisionVariableF[minval]))));
+        taupred = ((pow(Aval, DecisionVariableB[minval])) /
+                   ((pow(Aval, DecisionVariableB[minval])) + 1)) *
+                  ((DecisionVariableC[minval]) * (pow(phi[j], DecisionVariableD[minval])) * mu0 *
+                   (pow(M[j], DecisionVariableE[minval]) * (pow(H[j], DecisionVariableF[minval]))));
         //taupredicted = (A / (A + 1)) * 2.5 * phi[j] * mu0 * (pow(M[j], 0.5)) * (pow(H[j], 1.5));
         //cout << "\nA = " << A;
         cout << " \n  %error = " << abs(taupred - tau[j]) / tau[j];

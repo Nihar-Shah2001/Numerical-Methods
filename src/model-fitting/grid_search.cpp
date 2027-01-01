@@ -1,27 +1,32 @@
 // Exhaustive grid search that fits the parameters B-F of an MR-fluid shear-stress model to measured data.
 
+#include <fstream>
 #include <iostream>
-#include<fstream>
-#include<math.h>
+#include <math.h>
 constexpr auto a1 = 5678.83;
 constexpr auto a2 = 0.212;
 constexpr auto mu0 = 1.3e-06;
 using namespace std;
-long double f(long double* phi, long double* H, long double* tau, long double* M, long int datapoints, long double B, long double C, long double D, long double E, long double F)
+long double f(long double* phi, long double* H, long double* tau, long double* M,
+              long int datapoints, long double B, long double C, long double D, long double E,
+              long double F)
 {
     long double error, A, taupredicted;
     error = 0;
     for (int j = 0; j < datapoints; j++)
     {
         A = (H[j]) / (a1 * pow((phi[j] * M[j]), a2));
-        taupredicted = ((pow(A, B)) / ((pow(A, B)) + 1)) * ((C) * (pow(phi[j], D) * mu0 * (pow(M[j], E) * (pow(H[j], F)))));
+        taupredicted = ((pow(A, B)) / ((pow(A, B)) + 1)) *
+                       ((C) * (pow(phi[j], D) * mu0 * (pow(M[j], E) * (pow(H[j], F)))));
         error += abs(tau[j] - taupredicted);
     }
     return error;
 }
 int main()
 {
-    long double lowerB, upperB, lowerC, upperC, lowerD, upperD, lowerE, upperE, lowerF, upperF, divB, divC, divD, divE, divF, B, C, D, E, F, Error = 1000000, AnsB = 0, AnsC = 0, AnsD = 0, AnsE = 0, AnsF = 0;
+    long double lowerB, upperB, lowerC, upperC, lowerD, upperD, lowerE, upperE, lowerF, upperF,
+        divB, divC, divD, divE, divF, B, C, D, E, F, Error = 1000000, AnsB = 0, AnsC = 0, AnsD = 0,
+                                                     AnsE = 0, AnsF = 0;
     long int datapoints;
     cout << "Enter the number of Data points: ";
     cin >> datapoints;
@@ -33,7 +38,7 @@ int main()
     long double data;
     indata.open("Data.txt");
     indata >> data;
-    for (int i = 0; i < datapoints; i++)                 //Takes Input from File Location Entered.
+    for (int i = 0; i < datapoints; i++) //Takes Input from File Location Entered.
     {
         phi[i] = data;
         indata >> data;
@@ -100,5 +105,6 @@ int main()
         }
     }
     cout << "\n \t Error = " << Error;
-    cout << "\n \t B = " << AnsB << "\n \t C = " << AnsC << "\n \t D = " << AnsD << "\n \t E = " << AnsE << "\n \t F = " << AnsF;
+    cout << "\n \t B = " << AnsB << "\n \t C = " << AnsC << "\n \t D = " << AnsD
+         << "\n \t E = " << AnsE << "\n \t F = " << AnsF;
 }

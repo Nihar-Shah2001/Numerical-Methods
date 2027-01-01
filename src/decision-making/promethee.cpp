@@ -1,11 +1,12 @@
 // PROMETHEE: ranks alternatives by net outranking flow from pairwise preferences.
 
-#include <iostream>
 #include <fstream>
+#include <iostream>
 using namespace std;
 int main()
 {
-    cout << "PROMETHEE: reads Data.txt, Quality.txt and Weights.txt from the current directory and writes Results.txt.";
+    cout << "PROMETHEE: reads Data.txt, Quality.txt and Weights.txt from the current directory and "
+            "writes Results.txt.";
     unsigned short int Criterias = 0, Decision_makers = 0;
     cout << "\nEnter the number of Criterias: ";
     cin >> Criterias;
@@ -56,13 +57,16 @@ int main()
         {
             for (j = 0; j < Decision_makers; j++)
             {
-                if (Decision_Matrix[k * Decision_makers + i] - Decision_Matrix[k * Decision_makers + j] <= 0)
+                if (Decision_Matrix[k * Decision_makers + i] -
+                        Decision_Matrix[k * Decision_makers + j] <=
+                    0)
                 {
                     P[(k * Decision_makers * Decision_makers) + i * Decision_makers + j] = 0;
                 }
                 else
                 {
-                    P[(k * Decision_makers * Decision_makers) + i * Decision_makers + j] = weights[k];
+                    P[(k * Decision_makers * Decision_makers) + i * Decision_makers + j] =
+                        weights[k];
                 }
             }
         }
@@ -94,7 +98,8 @@ int main()
     k = 0;
     for (i = 0; i < Decision_makers; i++)
     {
-        Results << " The outflow rank of Alternative number " << i + 1 << " is: " << outrank[i] << "\n ";
+        Results << " The outflow rank of Alternative number " << i + 1 << " is: " << outrank[i]
+                << "\n ";
         if (max < outrank[i])
         {
             max = outrank[i];
@@ -103,5 +108,6 @@ int main()
     }
     Results << "\n" << "The Best Alternative is of number: " << k << " and the value is: " << max;
     Results.close();
-    cout << "\n\tThe program has produced a Text file with name Results.txt at the path specified or by default in the same directory.";
+    cout << "\n\tThe program has produced a Text file with name Results.txt at the path specified "
+            "or by default in the same directory.";
 }
