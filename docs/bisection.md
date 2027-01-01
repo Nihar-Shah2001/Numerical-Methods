@@ -1,10 +1,18 @@
 # Bisection method
 
-Finds a root of `f(x) = x² − 3x` (edit `f` to change the function) inside an interval `[a, b]` where `f(a)·f(b) < 0`. The program asks for the tolerance and the interval, then prints every iteration until two successive midpoints differ by less than the tolerance.
+Source: [`bisection.cpp`](../src/numerical-methods/bisection.cpp)
 
-From the repository root:
+Finds a root of `f(x) = x² − 3x` inside an interval `[a, b]` where `f(a)·f(b) < 0`. Each step halves the interval and keeps the half where the sign changes. It stops when two successive midpoints differ by less than the tolerance.
+
+To solve a different equation, edit `f` at the top of the source and rebuild.
+
+## Input
+
+Typed in the terminal: the tolerance, then `a` and `b`. If the sign does not change over the interval, the program asks for `a` and `b` again.
+
+## Example
 
 ```sh
-make
-printf '0.0001\n2\n5\n' | ./build/bisection   # tolerance, a, b; converges to x = 3
+printf '0.0001\n2\n5\n' | ./build/bisection
+# ... The root of the equation is: 3.00003
 ```
