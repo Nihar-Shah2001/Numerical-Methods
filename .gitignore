@@ -1,5 +1,14 @@
-build/
-.DS_Store
+# Build output
+build*/
+.venv/
+__pycache__/
 
-# Written by topsis and promethee
+# Written by the programs
 Results.txt
+/Collatzfile.txt
+
+# Editors and OS
+.vscode/
+.idea/
+.cache/
+.DS_Store
