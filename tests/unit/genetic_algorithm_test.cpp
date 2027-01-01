@@ -119,7 +119,7 @@ void improves_on_a_random_population()
         before += genetic_algorithm(measurements, model_data::bounds, {10, 50, 0}, first).error;
         const Fit fit = genetic_algorithm(measurements, model_data::bounds, {10, 50, 100}, second);
         after += fit.error;
-        CHECK(fit.error == total_absolute_error(fit.parameters, measurements));
+        CHECK(check::close(fit.error, total_absolute_error(fit.parameters, measurements), 1e-6));
         for (std::size_t i = 0; i < parameter_count; ++i)
         {
             CHECK(fit.parameters.at(i) >= model_data::bounds.at(i).lower);

@@ -54,6 +54,7 @@ void reads_problems()
     CHECK(problem[0].direction == cost && problem[1].direction == benefit);
     CHECK(problem[1].weight == 0.7 && problem[1].scores[0] == 3);
     CHECK(check::throws<std::runtime_error>([] { read("1 2 3", "0 1", "1 1"); }));
+    CHECK(check::throws<std::runtime_error>([] { read("1 2 3 4", "0", "1 1"); }));
     CHECK(check::throws<std::runtime_error>([] { read("1 2 3 4", "0 2", "1 1"); }));
     CHECK(check::throws<std::runtime_error>([] { read("1 2 3 4", "0 1", "1 x"); }));
 }

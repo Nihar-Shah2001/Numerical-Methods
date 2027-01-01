@@ -12,7 +12,8 @@ int main()
     const auto measurements = model_data::measurements();
     const auto fit = grid_search(measurements, model_data::bounds, {2, 2, 2, 2, 2});
     CHECK(fit.parameters == model_data::truth);
-    CHECK(fit.error == 0);
+    // Compilers may round the last digit differently, so do not expect exactly zero.
+    CHECK(check::close(fit.error, 0, 1e-6));
 
     // Both bounds are on the grid, and a range may be a single value.
     auto bounds = model_data::bounds;

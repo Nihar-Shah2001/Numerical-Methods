@@ -20,8 +20,9 @@ int main()
                        8, 1e-12));
 
     const auto measurements = model_data::measurements();
-    CHECK(total_absolute_error(model_data::truth, measurements) == 0);
-    CHECK(total_absolute_error({1, 2, 1, 0.5, 1.5}, measurements) > 0);
+    // Compilers may round the last digit differently, so do not expect exactly zero.
+    CHECK(check::close(total_absolute_error(model_data::truth, measurements), 0, 1e-6));
+    CHECK(total_absolute_error({1, 2, 1, 0.5, 1.5}, measurements) > 1);
     CHECK(std::isinf(total_absolute_error(model_data::truth, {{-1, 1, 1, 1}})));
 
     std::istringstream text("0.1 2 3 4\n0.5 6 7 8\n9");
