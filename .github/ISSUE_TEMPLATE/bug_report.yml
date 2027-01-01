@@ -1,0 +1,36 @@
+name: Bug report
+description: A program crashes or gives the wrong result
+labels: [bug]
+body:
+  - type: dropdown
+    id: program
+    attributes:
+      label: Program
+      options:
+        - bisection
+        - collatz
+        - fourier_series
+        - harmonic_analysis
+        - grid_search
+        - genetic_algorithm
+        - topsis
+        - promethee
+        - Build, tests or documentation
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: What you typed, and any input files
+      render: text
+  - type: input
+    id: system
+    attributes:
+      label: Compiler and operating system
+      placeholder: GCC 14 on Ubuntu 24.04

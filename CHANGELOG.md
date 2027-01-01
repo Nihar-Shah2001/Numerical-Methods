@@ -10,7 +10,8 @@
 
 ### Added
 
-- Tests, linting, and CI on Linux, macOS and Windows.
+- Tests, linting, CMake presets, and CI on Linux, macOS and Windows.
+- Contributing guide, code of conduct, security policy and issue forms.
 - Example inputs in `examples/`.
 - MIT License.
 
