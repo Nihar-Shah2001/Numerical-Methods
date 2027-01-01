@@ -1,19 +1,28 @@
 # Harmonic analysis of tabulated data
 
-Source: [`harmonic_analysis.cpp`](../src/numerical-methods/harmonic_analysis.cpp)
+Program: [`harmonic_analysis.cpp`](../apps/harmonic_analysis.cpp) · Header: [`fourier.hpp`](../include/numerical/fourier.hpp)
 
-Computes the Fourier series up to the *N*th harmonic from *n* tabulated points `(x, y)`:
+Computes the Fourier series of data measured at points over one period. For a function given by a formula, see [Fourier series](fourier_series.md).
 
-```text
-y ≈ a0 + Σ (ak·cos kx + bk·sin kx)
-a0 = Σy / n     ak = 2·Σ(y·cos kx) / n     bk = 2·Σ(y·sin kx) / n
+## Method
+
+For *m* points, with *x* in degrees from 0 to 360, the series is
+
+```math
+y \approx a_0 + \sum_{k=1}^{n} \left( a_k \cos kx + b_k \sin kx \right)
 ```
 
-The points should be evenly spaced over one full period, without repeating the end point. The program prints the table of products for each harmonic, then the series.
+```math
+a_0 = \frac{1}{m}\sum_i y_i \qquad
+a_k = \frac{2}{m}\sum_i y_i \cos k x_i \qquad
+b_k = \frac{2}{m}\sum_i y_i \sin k x_i
+```
 
 ## Input
 
-Typed in the terminal: *N*, *n*, then each `x` (in degrees) and `y`.
+Typed in the terminal: the number of harmonics, the number of points, then *x* and *y* of each point.
+
+The points must be evenly spaced over the full period, without repeating the end: 0, 90, 180 and 270, but not 360. The program does not check this.
 
 ## Example
 
@@ -21,7 +30,9 @@ Typed in the terminal: *N*, *n*, then each `x` (in degrees) and `y`.
 
 ```sh
 printf '1\n4\n0 3\n90 1\n180 -1\n270 1\n' | ./build/harmonic_analysis
-# ... y = 1 + 2cos1x + ...
+# ... y = 1 + 2 cos(1x) + ...
 ```
 
-For a function given by a formula, see [Fourier series](fourier_series.md).
+## Limits
+
+Use fewer than *m*/2 harmonics. Above that, *m* points cannot tell a high harmonic from a low one (aliasing), and at exactly *m*/2 the cosine coefficient comes out twice too large.

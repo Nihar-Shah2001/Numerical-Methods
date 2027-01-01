@@ -5,5 +5,5 @@
 ## Checklist
 
 - [ ] Tests cover the change
-- [ ] `ctest` and `scripts/lint.sh` pass
+- [ ] `ctest`, `scripts/lint.sh` and `scripts/coverage.sh` pass
 - [ ] The program's page in `docs/`, `README.md` and `CHANGELOG.md` are updated if users would notice the change

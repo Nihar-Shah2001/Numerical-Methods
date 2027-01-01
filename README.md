@@ -3,11 +3,11 @@
 [![CI](https://github.com/Nihar-Shah2001/Numerical-Methods/actions/workflows/ci.yml/badge.svg)](https://github.com/Nihar-Shah2001/Numerical-Methods/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Small numerical and optimisation programs in C++ that I wrote during my undergraduate degree (Mechanical Engineering, Nirma University). Each one is a single self-contained source file that reads its inputs from the terminal or from text files.
+Numerical, optimisation and decision making methods in C++, as a small library with a terminal program for each method. They began as programs I wrote during my undergraduate degree (Mechanical Engineering, Nirma University).
 
 ## Programs
 
-Each name links to a page with the method, its inputs and an example.
+Each name links to a page with the method, its input, an example and its limits.
 
 | Program | What it does |
 |---|---|
@@ -23,7 +23,7 @@ Each name links to a page with the method, its inputs and an example.
 | [`topsis`](docs/topsis.md) | Ranks alternatives by closeness to the ideal and negative-ideal solutions. |
 | [`promethee`](docs/promethee.md) | Ranks alternatives by net outranking flow from weighted pairwise preferences. |
 
-The model-fitting programs were part of an undergraduate research project on magnetorheological fluids.
+The model-fitting programs fit a [shear-stress model](docs/shear_stress_model.md), and were part of an undergraduate research project on magnetorheological fluids.
 
 ## Build and run
 
@@ -44,15 +44,33 @@ cd examples/decision-making
 printf '3 4\n' | ../../build/topsis && cat Results.txt
 ```
 
+## Use the library
+
+```cpp
+#include "numerical/bisection.hpp"
+
+#include <iostream>
+
+int main()
+{
+    const auto f = [](double x) { return x * x - 2; };
+    std::cout << numerical::bisect(f, 1, 2, 1e-9).root << '\n'; // 1.41421
+}
+```
+
+In CMake, add this repository with `add_subdirectory` and link to the `numerical` target. Every function is documented in its [header](include/numerical/), and the [documentation index](docs/README.md) says how to build the API reference.
+
 ## Layout
 
 | Folder | Contents |
 |---|---|
-| `src/` | The programs, grouped by topic |
-| `docs/` | One page per program |
+| `include/numerical/` | The library's documented headers |
+| `src/` | The library's implementation |
+| `apps/` | The terminal programs |
+| `docs/` | A page per method, and the [architecture](docs/architecture.md) |
 | `examples/` | Example input files and sample output |
-| `tests/` | Runs every program and checks its results |
-| `scripts/` | Formatting and static analysis |
+| `tests/` | Unit tests of the library, and end-to-end tests of the programs |
+| `scripts/` | Linting and coverage |
 
 ## Contributing
 

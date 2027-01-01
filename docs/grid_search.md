@@ -1,30 +1,29 @@
 # Parameter grid search
 
-Source: [`grid_search.cpp`](../src/model-fitting/grid_search.cpp)
+Program: [`grid_search.cpp`](../apps/grid_search.cpp) · Header: [`grid_search.hpp`](../include/numerical/grid_search.hpp)
 
-Fits the parameters B, C, D, E and F of a shear-stress model for magnetorheological fluids:
+Fits the [shear-stress model](shear_stress_model.md) by trying every combination of parameter values on a grid.
 
-```text
-A      = H / (a1 · (φ·M)^a2)
-τ_pred = (A^B / (A^B + 1)) · C · φ^D · μ0 · M^E · H^F
-```
+## Method
 
-It tries every combination on a grid and keeps the one with the lowest total absolute error `Σ|τ − τ_pred|`. The cost is the product of all five grid sizes, so keep the divisions small. The constants `a1`, `a2` and `μ0` are at the top of the source.
+The range of each parameter is cut into equal divisions, and every grid point, including both bounds, is a value to try. The combination with the lowest total absolute error wins.
+
+With *n* divisions of each parameter there are (*n* + 1)⁵ combinations: 243 for *n* = 2, but over 4 million for *n* = 20. A practical approach is to search a coarse grid first, then a finer one around the best point.
 
 ## Input
 
-- `Data.txt` in the working directory, with one row per data point: `φ H τ M`.
-- Typed in the terminal: the number of data points, the lower and upper bound of each parameter from B to F, then the number of divisions of each. The bounds must differ.
+- `Data.txt` in the working directory, as described for the [model](shear_stress_model.md#data-file).
+- Typed in the terminal: the number of data points, the lower and upper bound of each parameter from B to F, then the number of divisions of each.
 
 ## Example
-
-The measured data from the original project is not in this repository. [`examples/model-fitting/`](../examples/model-fitting/) has synthetic data made from the model with B = 1, C = 2.5, D = 1, E = 0.5 and F = 1.5, which the search recovers:
 
 ```sh
 cd examples/model-fitting
 ../../build/grid_search < grid_search_input.txt
 ```
 
-The [genetic algorithm](genetic_algorithm.md) fits the same model without trying every combination.
+This finds the parameters behind the synthetic data: B = 1, C = 2.5, D = 1, E = 0.5 and F = 1.5. Its grid contains them exactly, which will not be the case for real data.
 
-Written as part of an undergraduate research project at Nirma University.
+## Limits
+
+The true optimum usually lies between grid points, and a coarse grid can settle near the wrong one. The [genetic algorithm](genetic_algorithm.md) searches the same ranges without trying every combination.

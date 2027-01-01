@@ -1,31 +1,44 @@
 # TOPSIS
 
-Source: [`topsis.cpp`](../src/decision-making/topsis.cpp)
+Program: [`topsis.cpp`](../apps/topsis.cpp) · Header: [`topsis.hpp`](../include/numerical/topsis.hpp)
 
-Ranks alternatives by TOPSIS (Technique for Order of Preference by Similarity to Ideal Solution). The decision matrix is normalised by vector norm and weighted. Each alternative's distances to the ideal and negative-ideal solutions give its closeness score, and the highest score wins.
+Ranks alternatives by TOPSIS, the Technique for Order of Preference by Similarity to Ideal Solution: the best alternative is close to an ideal one and far from the worst imaginable one.
+
+## Method
+
+1. Scale each criterion *i* so that units do not matter, and apply its weight:
+
+   ```math
+   v_{ij} = w_i \, \frac{x_{ij}}{\sqrt{\sum_j x_{ij}^2}}
+   ```
+
+2. Build the ideal solution from the best value of each criterion, and the negative-ideal solution from the worst.
+3. Measure the Euclidean distance of each alternative *j* to the ideal solution, *d*⁺, and to the negative-ideal solution, *d*⁻.
+4. Rate it by its closeness, from 0 to 1, where higher is better:
+
+   ```math
+   c_j = \frac{d_j^-}{d_j^+ + d_j^-}
+   ```
+
+If all alternatives score the same on every criterion, each gets 0.5.
 
 ## Input
 
-Three files in the working directory:
-
-| File | Contents |
-|---|---|
-| `Data.txt` | The decision matrix, one row per criterion, one value per alternative. |
-| `Quality.txt` | One value per criterion: `1` if higher is better, `0` if lower is better. |
-| `Weights.txt` | One weight per criterion. |
-
-Typed in the terminal: the number of criteria, then the number of alternatives (the prompt calls them "Decision_makers").
-
-The closeness score of every alternative and the best one are written to `Results.txt`.
+See [decision making input](decision_problem.md).
 
 ## Example
 
-[`examples/decision-making/`](../examples/decision-making/) has 3 criteria, the first of them a cost, and 4 alternatives:
-
 ```sh
 cd examples/decision-making
-printf '3 4\n' | ../../build/topsis && cat Results.txt
-# ... The best solution is of Alternative no. 3 and the values is: 0.646213
+printf '3 4\n' | ../../build/topsis
+# ... Closeness of alternative 3: 0.646213 ... Best alternative: 3
 ```
 
-[PROMETHEE](promethee.md) reads the same files.
+## Limits
+
+- A very good score on one criterion can make up for a very bad one on another.
+- Adding or removing an alternative changes the scaling and the ideal solutions, which can reorder the others.
+
+## Reference
+
+C.-L. Hwang and K. Yoon, *Multiple Attribute Decision Making: Methods and Applications*, Springer, 1981. [doi:10.1007/978-3-642-48318-9](https://doi.org/10.1007/978-3-642-48318-9)
