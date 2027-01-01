@@ -35,6 +35,7 @@ class ProgramTest(unittest.TestCase):
             capture_output=True,
             text=True,
             timeout=240,
+            check=False,
         )
         self.assertEqual(result.returncode, status, result.stderr)
         return result.stdout

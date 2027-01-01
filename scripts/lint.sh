@@ -1,14 +1,20 @@
 #!/usr/bin/env bash
-# Checks formatting and runs clang-tidy. With --fix, reformats the code first.
+# Checks the C++, Python and workflow files. With --fix, reformats the code first.
 # Needs the tools in scripts/requirements-lint.txt.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 if [[ "${1:-}" == "--fix" ]]; then
   find src tests -name '*.cpp' -exec clang-format -i {} +
+  ruff format tests
 fi
 find src tests -name '*.cpp' -exec clang-format --dry-run --Werror {} +
 echo "clang-format: ok"
+
+ruff format --check tests
+ruff check tests
+actionlint
+echo "ruff and actionlint: ok"
 
 cmake -S . -B build-lint -DCMAKE_EXPORT_COMPILE_COMMANDS=ON >/dev/null
 args=(-p build-lint --quiet)
