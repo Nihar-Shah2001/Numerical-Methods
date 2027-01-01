@@ -47,3 +47,11 @@ foreach(path IN LISTS PROGRAMS)
       TIMEOUT 300)
   endif()
 endforeach()
+
+# Crossover is checked directly, because the program only prints the final result.
+if(BUILD_TESTING)
+  add_executable(crossover_test tests/crossover_test.cpp)
+  target_include_directories(crossover_test PRIVATE src/model-fitting)
+  add_test(NAME crossover COMMAND crossover_test)
+  set_tests_properties(crossover PROPERTIES TIMEOUT 60)
+endif()

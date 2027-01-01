@@ -19,3 +19,4 @@
 - The genetic algorithm never applied tournament selection to parameter D, and overwrote F twice.
 - The genetic algorithm reseeded from the clock at every step, so each generation could wait a second or more.
 - The genetic algorithm never finished when the population size was odd. It now reports an error.
+- Crossover in the genetic algorithm wrote children over the wrong candidates, which lost some and duplicated others.

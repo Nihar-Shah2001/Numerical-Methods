@@ -5,9 +5,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 if [[ "${1:-}" == "--fix" ]]; then
-  find src -name '*.cpp' -exec clang-format -i {} +
+  find src tests -name '*.cpp' -exec clang-format -i {} +
 fi
-find src -name '*.cpp' -exec clang-format --dry-run --Werror {} +
+find src tests -name '*.cpp' -exec clang-format --dry-run --Werror {} +
 echo "clang-format: ok"
 
 cmake -S . -B build-lint -DCMAKE_EXPORT_COMPILE_COMMANDS=ON >/dev/null

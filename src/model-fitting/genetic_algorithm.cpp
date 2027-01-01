@@ -1,5 +1,6 @@
 // Genetic algorithm that fits the parameters B-F of an MR-fluid shear-stress model to measured data.
 
+#include <algorithm>
 #include <fstream>
 #include <iostream>
 #include <map>
@@ -180,186 +181,45 @@ void TournamentSelectionOperation(short int popsize, long double* error,
         }
     }
 }
+// Pairs the candidates at random and swaps the tails of most pairs' bit strings for one parameter.
+void CrossoverParameter(long double* Initialbinarypop, short int l, short int popsize)
+{
+    vector<int> unpaired;
+    unpaired.reserve(popsize);
+    for (int i = 0; i < popsize; i++)
+    {
+        unpaired.push_back(i);
+    }
+    while (!unpaired.empty())
+    {
+        int j = rand() % unpaired.size();
+        int k = rand() % unpaired.size();
+        if (j == k)
+        {
+            continue;
+        }
+        int pc = rand() % 11;
+        if (pc <= 9)
+        {
+            int p = rand() % l;
+            for (int i = p; i < l; i++)
+            {
+                swap(Initialbinarypop[unpaired[j] * l + i], Initialbinarypop[unpaired[k] * l + i]);
+            }
+        }
+        unpaired.erase(unpaired.begin() + max(j, k));
+        unpaired.erase(unpaired.begin() + min(j, k));
+    }
+}
 void SinglePointCrossover(long double* InitialbinarypopB, long double* InitialbinarypopC,
                           long double* InitialbinarypopD, long double* InitialbinarypopE,
                           long double* InitialbinarypopF, short int l, short int popsize)
 {
-    vector<vector<long double>> vectB(popsize);
-    vector<vector<long double>> vectC(popsize);
-    vector<vector<long double>> vectD(popsize);
-    vector<vector<long double>> vectE(popsize);
-    vector<vector<long double>> vectF(popsize);
-    for (int i = 0; i < popsize; i++)
-    {
-        for (int j = 0; j < l; j++)
-        {
-            vectB[i].push_back(InitialbinarypopB[i * l + j]);
-            vectC[i].push_back(InitialbinarypopC[i * l + j]);
-            vectD[i].push_back(InitialbinarypopD[i * l + j]);
-            vectE[i].push_back(InitialbinarypopE[i * l + j]);
-            vectF[i].push_back(InitialbinarypopF[i * l + j]);
-        }
-    }
-    while (!vectB.empty())
-    {
-        int j = rand() % vectB.size();
-        int k = rand() % vectB.size();
-        int pc = rand() % 11;
-        if (pc <= 9 && j != k)
-        {
-            int p = rand() % vectB[j].size();
-            for (int i = p; i < l; i++)
-            {
-                long double c;
-                c = vectB[j][i];
-                vectB[j][i] = vectB[k][i];
-                vectB[k][i] = c;
-            }
-            for (int i = 0; i < l; i++)
-            {
-                InitialbinarypopB[j * l + i] = vectB[j][i];
-                InitialbinarypopB[k * l + i] = vectB[k][i];
-            }
-        }
-        if (j > k)
-        {
-            vectB.erase(vectB.begin() + j);
-            vectB.erase(vectB.begin() + k);
-        }
-        else if (j < k)
-        {
-            vectB.erase(vectB.begin() + k);
-            vectB.erase(vectB.begin() + j);
-        }
-    }
-    while (!vectC.empty())
-    {
-        int j = rand() % vectC.size();
-        int k = rand() % vectC.size();
-        int pc = rand() % 11;
-        if (pc <= 9 && j != k)
-        {
-            int p = rand() % vectC[j].size();
-            for (int i = p; i < l; i++)
-            {
-                long double c;
-                c = vectC[j][i];
-                vectC[j][i] = vectC[k][i];
-                vectC[k][i] = c;
-            }
-            for (int i = 0; i < l; i++)
-            {
-                InitialbinarypopC[j * l + i] = vectC[j][i];
-                InitialbinarypopC[k * l + i] = vectC[k][i];
-            }
-        }
-        if (j > k)
-        {
-            vectC.erase(vectC.begin() + j);
-            vectC.erase(vectC.begin() + k);
-        }
-        else if (j < k)
-        {
-            vectC.erase(vectC.begin() + k);
-            vectC.erase(vectC.begin() + j);
-        }
-    }
-    while (!vectD.empty())
-    {
-        int j = rand() % vectD.size();
-        int k = rand() % vectD.size();
-        int pc = rand() % 11;
-        if (pc <= 9 && j != k)
-        {
-            int p = rand() % vectD[j].size();
-            for (int i = p; i < l; i++)
-            {
-                long double c;
-                c = vectD[j][i];
-                vectD[j][i] = vectD[k][i];
-                vectD[k][i] = c;
-            }
-            for (int i = 0; i < l; i++)
-            {
-                InitialbinarypopD[j * l + i] = vectD[j][i];
-                InitialbinarypopD[k * l + i] = vectD[k][i];
-            }
-        }
-        if (j > k)
-        {
-            vectD.erase(vectD.begin() + j);
-            vectD.erase(vectD.begin() + k);
-        }
-        else if (j < k)
-        {
-            vectD.erase(vectD.begin() + k);
-            vectD.erase(vectD.begin() + j);
-        }
-    }
-    while (!vectE.empty())
-    {
-        int j = rand() % vectE.size();
-        int k = rand() % vectE.size();
-        int pc = rand() % 11;
-        if (pc <= 9 && j != k)
-        {
-            int p = rand() % vectE[j].size();
-            for (int i = p; i < l; i++)
-            {
-                long double c;
-                c = vectE[j][i];
-                vectE[j][i] = vectE[k][i];
-                vectE[k][i] = c;
-            }
-            for (int i = 0; i < l; i++)
-            {
-                InitialbinarypopE[j * l + i] = vectE[j][i];
-                InitialbinarypopE[k * l + i] = vectE[k][i];
-            }
-        }
-        if (j > k)
-        {
-            vectE.erase(vectE.begin() + j);
-            vectE.erase(vectE.begin() + k);
-        }
-        else if (j < k)
-        {
-            vectE.erase(vectE.begin() + k);
-            vectE.erase(vectE.begin() + j);
-        }
-    }
-    while (!vectF.empty())
-    {
-        int j = rand() % vectF.size();
-        int k = rand() % vectF.size();
-        int pc = rand() % 11;
-        if (pc <= 9 && j != k)
-        {
-            int p = rand() % vectF[j].size();
-            for (int i = p; i < l; i++)
-            {
-                long double c;
-                c = vectF[j][i];
-                vectF[j][i] = vectF[k][i];
-                vectF[k][i] = c;
-            }
-            for (int i = 0; i < l; i++)
-            {
-                InitialbinarypopF[j * l + i] = vectF[j][i];
-                InitialbinarypopF[k * l + i] = vectF[k][i];
-            }
-        }
-        if (j > k)
-        {
-            vectF.erase(vectF.begin() + j);
-            vectF.erase(vectF.begin() + k);
-        }
-        else if (j < k)
-        {
-            vectF.erase(vectF.begin() + k);
-            vectF.erase(vectF.begin() + j);
-        }
-    }
+    CrossoverParameter(InitialbinarypopB, l, popsize);
+    CrossoverParameter(InitialbinarypopC, l, popsize);
+    CrossoverParameter(InitialbinarypopD, l, popsize);
+    CrossoverParameter(InitialbinarypopE, l, popsize);
+    CrossoverParameter(InitialbinarypopF, l, popsize);
 }
 void BitwiseMutation(long double* InitialbinarypopB, long double* InitialbinarypopC,
                      long double* InitialbinarypopD, long double* InitialbinarypopE,
@@ -635,4 +495,5 @@ int main()
         er += abs(tau[j] - taupred);
     }
     cout << "\n" << er;
+    return 0;
 }
