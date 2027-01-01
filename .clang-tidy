@@ -1,0 +1,27 @@
+# Bug-finding checks. Style is left to clang-format.
+#
+# Turned off because they flag choices these programs make throughout:
+# - NewDeleteLeaks: arrays are allocated once per run or per step and freed at exit.
+# - insecureAPI.rand, random-generator-seed: rand() is good enough for the genetic algorithm.
+# - float loop counters: the grid search and the integrals step over real intervals.
+# - ArrayBound, exception-escape, widening and narrowing: inputs are small and trusted.
+# - easily-swappable-parameters: the model takes B, C, D, E and F in that order.
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-exception-escape,
+  -bugprone-float-loop-counter,
+  -bugprone-implicit-widening-of-multiplication-result,
+  -bugprone-narrowing-conversions,
+  -bugprone-random-generator-seed,
+  clang-analyzer-*,
+  -clang-analyzer-cplusplus.NewDeleteLeaks,
+  -clang-analyzer-security.ArrayBound,
+  -clang-analyzer-security.FloatLoopCounter,
+  -clang-analyzer-security.insecureAPI.rand,
+  misc-unused-parameters,
+  modernize-use-nullptr,
+  performance-*,
+  readability-misleading-indentation
+WarningsAsErrors: '*'
